@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>European EN 16931 E-Invoicing, Sample XML/PDF Corpus &amp; Zero-Upload PDF Tools | LevelPDF Open Source</title>
+    <meta
+      name="description"
+      content="Open-source European EN 16931 e-invoicing test vectors (XRechnung 3.0, ZUGFeRD 2.4 PDF/A-3b, Peppol BIS 3.0 0208, Factur-X, KSeF, SEPA pain.001/008, camt.053), CLI/MCP tools, and 39 free zero-upload local-RAM browser tools."
+    />
+    <link rel="canonical" href="https://francis-lhj1994.github.io/" />
+    <meta property="og:title" content="EU EN 16931 E-Invoicing Sample XMLs &amp; 39 Zero-Upload Browser PDF Tools" />
+    <meta
+      property="og:description"
+      content="18 free synthetic XRechnung 3.0, ZUGFeRD 2.4 PDF/A-3b, Peppol 0208 &amp; SEPA XML test files + 39 free zero-upload browser tools on LevelPDF.com."
+    />
+    <meta property="og:image" content="https://levelpdf.com/api/v1/og.png?path=%2F" />
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: #070b14;
+        color: #f8fafc;
+        line-height: 1.55;
+      }
+      a { color: inherit; }
+      .container { max-width: 1120px; margin: 0 auto; padding: 36px 20px 72px; }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        color: #6ee7b7;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      h1 {
+        font-size: clamp(28px, 4vw, 42px);
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        margin: 14px 0 12px;
+      }
+      h1 span { color: #3b82f6; }
+      .sub { color: #94a3b8; font-size: 16px; max-width: 820px; margin: 0 0 24px; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+      .btn-primary, .btn-sec {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 11px;
+        font-weight: 700;
+        font-size: 14px;
+        text-decoration: none;
+        transition: opacity 0.15s;
+      }
+      .btn-primary { background: #2563eb; color: #ffffff; }
+      .btn-sec { background: #0f172a; color: #e2e8f0; border: 1px solid #1e293b; }
+      .btn-primary:hover, .btn-sec:hover { opacity: 0.9; }
+      h2 { font-size: 20px; margin: 36px 0 14px; letter-spacing: -0.01em; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        background: #0f172a;
+        border: 1px solid #1e293b;
+        border-radius: 14px;
+        padding: 18px;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .card:hover { border-color: #3b82f6; }
+      .tag {
+        display: inline-block;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: #1e293b;
+        color: #38bdf8;
+        width: fit-content;
+      }
+      .card h3 { margin: 4px 0; font-size: 15.5px; color: #f8fafc; }
+      .card p { margin: 0; font-size: 13px; color: #94a3b8; }
+      .card .go { font-size: 12.5px; font-weight: 700; color: #60a5fa; }
+      .sample-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .sample-pill {
+        padding: 8px 12px;
+        border-radius: 9px;
+        background: #111827;
+        border: 1px solid #1f2937;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-decoration: none;
+        color: #e2e8f0;
+      }
+      .sample-pill:hover { border-color: #10b981; color: #6ee7b7; }
+      .widget-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 16px;
+        margin-top: 14px;
+      }
+      iframe {
+        width: 100%;
+        height: 390px;
+        border: 1px solid #1e293b;
+        border-radius: 14px;
+        background: #ffffff;
+      }
+      .langs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid #1e293b;
+      }
+      .langs a {
+        padding: 6px 12px;
+        border-radius: 8px;
+        background: #0f172a;
+        border: 1px solid #1e293b;
+        font-size: 12.5px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="badge">0 Bytes Uploaded · 100% Client-Side Browser RAM · MIT Open-Source Ecosystem</div>
+      <h1>European <span>EN 16931 E-Invoicing</span>, Sample XML Corpus &amp; Local PDF Studio</h1>
+      <p class="sub">
+        Instant browser tools &amp; synthetic test vectors for the <strong>January 1, 2027 German B2B E-Invoice Mandate</strong>,
+        <strong>Belgian/Dutch Peppol BIS 3.0 (0208 KBO)</strong>, <strong>French Factur-X 1.07 PDF/A-3b</strong>,
+        <strong>SEPA ISO 20022 (pain.001 / pain.008 / camt.053)</strong>, and <strong>15 Zero-Upload PDF Utilities</strong> — 100% free with no login.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn-primary" href="https://levelpdf.com">Launch All 39 Free Browser Tools &rarr;</a>
+        <a class="btn-sec" href="https://levelpdf.com/en/xrechnung-zugferd-peppol-sample-xml-pdf-download">Download 18 Sample XML &amp; PDF/A-3b Files (.ZIP)</a>
+        <a class="btn-sec" href="https://levelpdf.com/de">Deutsch (01.01.2027 Suite)</a>
+        <a class="btn-sec" href="https://levelpdf.com/nl">Nederlands / België (Peppol)</a>
+        <a class="btn-sec" href="https://levelpdf.com/fr">Français (Factur-X)</a>
+      </div>
+
+      <h2>1-Click Live Sample Previews (Opens Pre-Loaded in Browser RAM in &lt;200ms)</h2>
+      <div class="sample-bar">
+        <a class="sample-pill" href="https://levelpdf.com/de/xrechnung-zugferd-anzeigen?sample=xrechnung-3-skonto-ubl">🇩🇪 XRechnung 3.0 + BR-DE-18 #SKONTO# &rarr;</a>
+        <a class="sample-pill" href="https://levelpdf.com/nl/peppol-ubl-naar-pdf?sample=peppol-be-0208-ubl">🇧🇪 Peppol BIS 3.0 (KBO 0208) UBL &rarr; A4 PDF &rarr;</a>
+        <a class="sample-pill" href="https://levelpdf.com/en/e-invoice-xml-viewer?sample=credit-note-381-ubl">🇪🇺 TypeCode 381 Credit Note / Storno UBL &rarr;</a>
+        <a class="sample-pill" href="https://levelpdf.com/de/xrechnung-zugferd-pruefen?sample=negative-broken-br-de-18-skonto">🧪 Test Broken BR-DE-18 Skonto Auto-Fix &rarr;</a>
+        <a class="sample-pill" href="https://levelpdf.com/fr/validateur-factur-x-en16931?sample=negative-broken-br-co-15-cii">🧪 Test Broken BR-CO-15 Rounding Auto-Fix &rarr;</a>
+        <a class="sample-pill" href="https://levelpdf.com/de/zugferd-pdf-xml-abgleich-iban-betrug-pruefen?sample=negative-tampered-iban-pdfa3b">🚨 Test Hybrid PDF-vs-XML IBAN Fraud &rarr;</a>
+      </div>
+
+      <h2>Most Popular Zero-Upload Browser Tools (No Login · 0 Bytes Uploaded)</h2>
+      <div class="grid">
+        <a class="card" href="https://levelpdf.com/en/xrechnung-peppol-to-pdf">
+          <span class="tag">PEPPOL / UBL &rarr; PDF</span>
+          <h3>Peppol UBL &amp; XRechnung XML to Printable A4 PDF</h3>
+          <p>Convert raw UBL 2.1, CII, KSeF, FatturaPA &amp; Facturae XML files into clean A4 PDFs with vector SEPA QR.</p>
+          <span class="go">Open Converter &rarr;</span>
+        </a>
+        <a class="card" href="https://levelpdf.com/en/bulk-peppol-xrechnung-xml-to-pdf-batch-validator">
+          <span class="tag">BULK 1–500 XML &rarr; .ZIP</span>
+          <h3>Bulk Multi-File XML to PDF (.ZIP) &amp; Batch Validator</h3>
+          <p>Drop 1–500 XMLs or a .ZIP folder: batch EN 16931 auto-fix + all printable A4 PDFs &amp; CSV audit ledger.</p>
+          <span class="go">Open Bulk Studio &rarr;</span>
+        </a>
+        <a class="card" href="https://levelpdf.com/en/xrechnung-zugferd-peppol-sample-xml-pdf-download">
+          <span class="tag">18 TEST VECTORS (.ZIP)</span>
+          <h3>XRechnung, ZUGFeRD PDF/A-3b, Peppol &amp; SEPA Sample XMLs</h3>
+          <p>15 valid reference XML/PDF/A-3b files + 3 intentional negative QA &amp; IBAN-spoofing test vectors.</p>
+          <span class="go">Download Samples &rarr;</span>
+        </a>
+        <a class="card" href="https://levelpdf.com/en/pdf-to-factur-x-zugferd">
+          <span class="tag">PDF &rarr; UBL / PDF/A-3b</span>
+          <h3>Plain PDF to Peppol UBL &amp; ZUGFeRD 2.4 PDF/A-3b</h3>
+          <p>Extract invoice fields from any plain PDF and export Peppol BIS 3.0 UBL (.xml) or hybrid ISO 19005-3 PDF/A-3b.</p>
+          <span class="go">Convert PDF &rarr;</span>
+        </a>
+        <a class="card" href="https://levelpdf.com/en/pdf-to-jpg-png">
+          <span class="tag">300 DPI RASTER</span>
+          <h3>Convert PDF to 300-DPI PNG &amp; JPG Locally</h3>
+          <p>Lossless 2480 &times; 3508 px A4 300-DPI PNG or compact JPG rasterization in browser RAM with .ZIP export.</p>
+          <span class="go">Open PDF &rarr; PNG &rarr;</span>
+        </a>
+        <a class="card" href="https://levelpdf.com/en/merge-pdf">
+          <span class="tag">0-UPLOAD PDF SUITE</span>
+          <h3>Merge, Split, Compress, Sign &amp; Zero-Trace Redact PDF</h3>
+          <p>15 GDPR-safe local PDF utilities including ISO 19005-3 PDF/A-3b archiving and permanent coordinate redaction.</p>
+          <span class="go">Open PDF Workbench &rarr;</span>
+        </a>
+      </div>
+
+      <h2>Live Interactive Validator &amp; 01.01.2027 Readiness Widgets</h2>
+      <div class="widget-grid">
+        <iframe src="https://levelpdf.com/embed/validator?lang=en&theme=light" title="EN 16931 Local Browser Validator" loading="lazy"></iframe>
+        <iframe src="https://levelpdf.com/embed/2027-check?lang=de&theme=light" title="01.01.2027 E-Rechnungspflicht Check" loading="lazy"></iframe>
+      </div>
+
+      <h2>Open-Source Developer Packages &amp; Test Repositories (MIT)</h2>
+      <div class="grid">
+        <a class="card" href="https://github.com/francis-lhj1994/eu-einvoice-samples">
+          <span class="tag">GITHUB CORPUS</span>
+          <h3>eu-einvoice-samples</h3>
+          <p>18 synthetic EN 16931, ZUGFeRD 2.4 PDF/A-3b, Peppol 0208, SEPA pain.001/008, camt.053 &amp; negative QA files.</p>
+          <span class="go">View Repository &rarr;</span>
+        </a>
+        <a class="card" href="https://francis-lhj1994.github.io/levelpdf-mcp/">
+          <span class="tag">NPM · MCP SERVER</span>
+          <h3>levelpdf-mcp (14 Tools)</h3>
+          <p>Official Model Context Protocol server for Claude, Cursor &amp; Windsurf (`npx -y levelpdf-mcp`).</p>
+          <span class="go">Read Docs &rarr;</span>
+        </a>
+        <a class="card" href="https://francis-lhj1994.github.io/en16931-cli/">
+          <span class="tag">NPM · CLI &amp; CI/CD</span>
+          <h3>en16931-cli &amp; GitHub Action</h3>
+          <p>Zero-dependency CLI (`npx -y en16931-cli`) and `einvoice-validator-action@v1` for automated CI pipelines.</p>
+          <span class="go">Read CLI Docs &rarr;</span>
+        </a>
+      </div>
+
+      <nav class="langs" aria-label="7 Native EU Languages">
+        <a href="https://levelpdf.com">🇪🇺 English (Global Hub)</a>
+        <a href="https://levelpdf.com/de">🇩🇪 Deutsch (XRechnung &amp; ZUGFeRD 2027)</a>
+        <a href="https://levelpdf.com/nl">🇧🇪 Nederlands / België (Peppol 0208)</a>
+        <a href="https://levelpdf.com/fr">🇫🇷 Français (Factur-X 1.07 &amp; Chorus Pro)</a>
+        <a href="https://levelpdf.com/pl">🇵🇱 Polski (KSeF FA(3))</a>
+        <a href="https://levelpdf.com/es">🇪🇸 Español (Facturae &amp; VeriFactu)</a>
+        <a href="https://levelpdf.com/it">🇮🇹 Italiano (FatturaPA SdI)</a>
+      </nav>
+    </div>
+  </body>
+</html>
