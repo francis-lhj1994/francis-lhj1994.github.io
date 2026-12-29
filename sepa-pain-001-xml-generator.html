@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generate ISO 20022 SEPA pain.001 Credit Transfer XML from E-Invoices Locally</title>
+    <meta name="description" content="Turn approved XRechnung, ZUGFeRD PDF/A-3b, Factur-X, and Peppol supplier e-invoices into a bank-ready ISO 20022 SEPA pain.001.001.09 batch payment XML locally in browser RAM." />
+    <link rel="canonical" href="https://francis-lhj1994.github.io/sepa-pain-001-xml-generator.html" />
+    <meta property="og:title" content="Generate ISO 20022 SEPA pain.001 Credit Transfer XML from E-Invoices Locally" />
+    <meta property="og:description" content="Turn approved XRechnung, ZUGFeRD PDF/A-3b, Factur-X, and Peppol supplier e-invoices into a bank-ready ISO 20022 SEPA pain.001.001.09 batch payment XML locally in browser RAM." />
+    <meta property="og:url" content="https://francis-lhj1994.github.io/sepa-pain-001-xml-generator.html" />
+    <meta property="og:image" content="https://levelpdf.com/api/v1/og.png?path=%2F" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does my bank require pain.001.001.09 or pain.001.001.03?","acceptedAnswer":{"@type":"Answer","text":"Most EU corporate banking portals, EBICS clients, and DATEV Unternehmen online now accept pain.001.001.09 (required for structured addresses); you can export either .09 or .03 with one toggle."}},{"@type":"Question","name":"Are IBANs or payment batches ever sent to a backend server?","acceptedAnswer":{"@type":"Answer","text":"No. All XML generation runs locally in browser RAM with zero network upload."}}]}</script>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; background: #070b14; color: #f8fafc; line-height: 1.6; }
+      a { color: #60a5fa; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 68px; }
+      .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; font-size: 12px; font-weight: 700; }
+      h1 { font-size: clamp(26px, 3.8vw, 38px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+      h1 span { color: #3b82f6; display: block; }
+      .lead { color: #cbd5e1; font-size: 15.5px; margin: 0 0 22px; }
+      .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+      .btn-p, .btn-s { display: inline-flex; align-items: center; padding: 11px 17px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; }
+      .btn-p { background: #2563eb; color: #fff; }
+      .btn-s { background: #0f172a; color: #e2e8f0; border: 1px solid #1e293b; }
+      .btn-p:hover, .btn-s:hover { opacity: 0.92; }
+      h2 { font-size: 19px; margin: 30px 0 12px; color: #f1f5f9; }
+      .table-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 13px; overflow: hidden; }
+      .row { padding: 14px 16px; border-bottom: 1px solid #1e293b; }
+      .row:last-child { border-bottom: none; }
+      .row strong { display: block; color: #f8fafc; font-size: 14.5px; margin-bottom: 3px; }
+      .row span { color: #94a3b8; font-size: 13.5px; }
+      pre { background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 15px; overflow-x: auto; font-size: 12.5px; color: #bae6fd; line-height: 1.5; }
+      .faq { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 15px 17px; margin-bottom: 10px; }
+      .faq h3 { margin: 0 0 6px; font-size: 15px; color: #f8fafc; }
+      .faq p { margin: 0; font-size: 13.5px; color: #94a3b8; }
+      .nav-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid #1e293b; font-size: 13px; color: #94a3b8; display: flex; flex-wrap: wrap; gap: 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="badge">ISO 20022 pain.001.001.09 &amp; .03 · EPC Structured Addresses · IBAN Mod-97 Guard</div>
+      <h1>SEPA pain.001.001.09 XML Generator <span>from Approved Supplier E-Invoices</span></h1>
+      <p class="lead">Eliminate manual IBAN re-typing in online banking. Drop 1 to 100 approved XRechnung, ZUGFeRD PDF/A-3b, Factur-X, Peppol, KSeF, or FatturaPA supplier invoices into your browser to generate a cent-verified ISO 20022 pain.001.001.09 (or pain.001.001.03) SEPA Credit Transfer batch file ready for corporate banking upload.</p>
+      <div class="ctas">
+        <a class="btn-p" href="https://levelpdf.com/en/einvoice-xml-to-sepa-pain001-bank-transfer">Open E-Invoice → SEPA pain.001 Generator →</a>
+        <a class="btn-s" href="https://levelpdf.com/en/einvoice-xml-to-sepa-pain001-bank-transfer?sample=sepa-pain001-v09-xml">Inspect Sample pain.001.001.09 XML →</a>
+        <a class="btn-s" href="https://levelpdf.com/en/sepa-pain008-direct-debit-xml-generator-mandate-pdf?sample=sepa-pain008-v08-xml">SEPA Direct Debit pain.008.001.08 Generator →</a>
+      </div>
+
+      <h2>Built-In Treasury Safety &amp; 2026/2027 EPC Rulebook Compliance</h2>
+      <div class="table-box">
+        <div class="row"><strong>Structured Postal Addresses (pain.001.001.09)</strong><span>Populates discrete &lt;StrtNm&gt;, &lt;PstCd&gt;, &lt;TwnNm&gt;, and &lt;Ctry&gt; tags from BG-4 Seller Address in compliance with the EPC November 2025/2026 structured-address mandate.</span></div>
+        <div class="row"><strong>Automatic Credit Note (381) &amp; Non-EUR Quarantine</strong><span>Quarantines TypeCode 381 credit notes, non-EUR invoices, and broken Mod-97 IBANs before they can corrupt your bank payment run.</span></div>
+        <div class="row"><strong>SCOR ISO 11649 RF vs. Unstructured Remittance</strong><span>Automatically routes valid RF... creditor references into structured &lt;CdtrRefInf&gt; (SCOR) and standard invoice numbers into &lt;Ustrd&gt;.</span></div>
+        <div class="row"><strong>Pre-Payment BEC IBAN Fraud Check</strong><span>Pair with the Hybrid PDF-vs-XML Discrepancy Checker to ensure no hybrid PDF has a spoofed IBAN hidden inside its /AF XML attachment.</span></div>
+      </div>
+
+      <h2>EPC-Compliant Structured Creditor Address in pain.001.001.09</h2>
+      <pre><code>&lt;Cdtr&gt;
+  &lt;Nm&gt;IsarTech Systems GmbH&lt;/Nm&gt;
+  &lt;PstlAdr&gt;
+    &lt;StrtNm&gt;Leopoldstraße 84&lt;/StrtNm&gt;
+    &lt;PstCd&gt;80802&lt;/PstCd&gt;
+    &lt;TwnNm&gt;München&lt;/TwnNm&gt;
+    &lt;Ctry&gt;DE&lt;/Ctry&gt;
+  &lt;/PstlAdr&gt;
+&lt;/Cdtr&gt;</code></pre>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq"><h3>Does my bank require pain.001.001.09 or pain.001.001.03?</h3><p>Most EU corporate banking portals, EBICS clients, and DATEV Unternehmen online now accept pain.001.001.09 (required for structured addresses); you can export either .09 or .03 with one toggle.</p></div>
+      <div class="faq"><h3>Are IBANs or payment batches ever sent to a backend server?</h3><p>No. All XML generation runs locally in browser RAM with zero network upload.</p></div>
+
+      <nav class="nav-bottom" aria-label="Related EN 16931 Guides">
+        <a href="https://francis-lhj1994.github.io/">← All 39 Tools &amp; 23 Test Vectors Hub</a>
+        <a href="https://francis-lhj1994.github.io/de-e-rechnung-2027-xrechnung-zugferd-testdateien.html">🇩🇪 DE 2027 Hub</a>
+        <a href="https://francis-lhj1994.github.io/nl-peppol-ubl-naar-pdf-voorbeeld-xml-2027.html">🇧🇪 NL/BE Peppol Hub</a>
+        <a href="https://francis-lhj1994.github.io/fr-factur-x-2027-peppol-vers-pdf-exemples-xml.html">🇫🇷 FR Factur-X Hub</a>
+        <a href="https://francis-lhj1994.github.io/eu-einvoice-xrechnung-peppol-guide-for-non-eu-exporters.html">🌍 Non-EU Exporter Guide</a>
+        <a href="https://francis-lhj1994.github.io/eu-xrechnung-peppol-for-exporters-zh.html">🇨🇳 跨境外贸中文指南</a>
+        <a href="https://github.com/francis-lhj1994/eu-einvoice-samples">📦 23 SHA-256 XML/PDF Corpus</a>
+      </nav>
+    </div>
+  </body>
+</html>

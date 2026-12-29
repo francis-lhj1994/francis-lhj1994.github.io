@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XRechnung 3.0 Viewer &amp; PDF-Konverter kostenlos ohne Anmeldung (01.01.2027 E-Rechnung)</title>
+    <meta name="description" content="XRechnung 3.0.2 (UBL &amp; CII) und ZUGFeRD 2.4 kostenlos im Browser anzeigen, auf KoSIT-Regeln (BR-DE-18 Skonto, Leitweg-ID) prüfen und als A4-PDF mit GiroCode speichern – ohne Upload." />
+    <link rel="canonical" href="https://francis-lhj1994.github.io/xrechnung-viewer-kostenlos-ohne-anmeldung.html" />
+    <meta property="og:title" content="XRechnung 3.0 Viewer &amp; PDF-Konverter kostenlos ohne Anmeldung (01.01.2027 E-Rechnung)" />
+    <meta property="og:description" content="XRechnung 3.0.2 (UBL &amp; CII) und ZUGFeRD 2.4 kostenlos im Browser anzeigen, auf KoSIT-Regeln (BR-DE-18 Skonto, Leitweg-ID) prüfen und als A4-PDF mit GiroCode speichern – ohne Upload." />
+    <meta property="og:url" content="https://francis-lhj1994.github.io/xrechnung-viewer-kostenlos-ohne-anmeldung.html" />
+    <meta property="og:image" content="https://levelpdf.com/api/v1/og.png?path=%2F" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Werden meine Rechnungsdaten an einen Server übertragen?","acceptedAnswer":{"@type":"Answer","text":"Nein. Die komplette XML- und PDF/A-3b-Verarbeitung läuft lokal im Arbeitsspeicher Ihres Browsers (DSGVO- und geschäftsgeheimnissicher, ohne Cloud-Speicherung)."}},{"@type":"Question","name":"Unterstützt der Viewer sowohl UBL 2.1 als auch UN/CEFACT CII?","acceptedAnswer":{"@type":"Answer","text":"Ja. XRechnung UBL (Invoice & CreditNote 381), XRechnung CII, ZUGFeRD 2.4 PDF/A-3b, Peppol BIS 3.0 sowie KSeF, FatturaPA und Facturae werden automatisch erkannt."}}]}</script>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; background: #070b14; color: #f8fafc; line-height: 1.6; }
+      a { color: #60a5fa; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 68px; }
+      .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; font-size: 12px; font-weight: 700; }
+      h1 { font-size: clamp(26px, 3.8vw, 38px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+      h1 span { color: #3b82f6; display: block; }
+      .lead { color: #cbd5e1; font-size: 15.5px; margin: 0 0 22px; }
+      .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+      .btn-p, .btn-s { display: inline-flex; align-items: center; padding: 11px 17px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; }
+      .btn-p { background: #2563eb; color: #fff; }
+      .btn-s { background: #0f172a; color: #e2e8f0; border: 1px solid #1e293b; }
+      .btn-p:hover, .btn-s:hover { opacity: 0.92; }
+      h2 { font-size: 19px; margin: 30px 0 12px; color: #f1f5f9; }
+      .table-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 13px; overflow: hidden; }
+      .row { padding: 14px 16px; border-bottom: 1px solid #1e293b; }
+      .row:last-child { border-bottom: none; }
+      .row strong { display: block; color: #f8fafc; font-size: 14.5px; margin-bottom: 3px; }
+      .row span { color: #94a3b8; font-size: 13.5px; }
+      pre { background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 15px; overflow-x: auto; font-size: 12.5px; color: #bae6fd; line-height: 1.5; }
+      .faq { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 15px 17px; margin-bottom: 10px; }
+      .faq h3 { margin: 0 0 6px; font-size: 15px; color: #f8fafc; }
+      .faq p { margin: 0; font-size: 13.5px; color: #94a3b8; }
+      .nav-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid #1e293b; font-size: 13px; color: #94a3b8; display: flex; flex-wrap: wrap; gap: 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="badge">0 Byte Upload · 100 % Lokaler Browser-Arbeitsspeicher · GoBD-konformer Strict-Modus</div>
+      <h1>XRechnung 3.0 &amp; ZUGFeRD 2.4 Viewer <span>Kostenlos &amp; Ohne Anmeldung (01.01.2027)</span></h1>
+      <p class="lead">Zum 1. Januar 2027 endet die allgemeine Papier-/PDF-Übergangsfrist für inländische B2B-Umsätze bei Rechnungsstellern mit über 800.000 € Vorjahresumsatz (§ 27 Abs. 38 Nr. 1 UStG). Öffnen, prüfen (inkl. GoBD-Strict-Mode ohne stille Veränderung) und konvertieren Sie eingehende XRechnung-XML-Dateien lokal im Browser in lesbare A4-PDFs mit GiroCode-QR und DATEV-EXTF-Buchungsstapel.</p>
+      <div class="ctas">
+        <a class="btn-p" href="https://levelpdf.com/de/xrechnung-zugferd-anzeigen">XRechnung Viewer &amp; PDF-Konverter starten →</a>
+        <a class="btn-s" href="https://levelpdf.com/de/xrechnung-zugferd-anzeigen?sample=xrechnung-3-skonto-ubl">Muster-XRechnung mit BR-DE-18 #SKONTO# öffnen →</a>
+        <a class="btn-s" href="https://levelpdf.com/de/xrechnung-stapel-in-pdf-umwandeln-massenpruefung">Stapelverarbeitung: 1–500 XML → A4-PDF (.ZIP) →</a>
+        <a class="btn-s" href="https://levelpdf.com/de/xrechnung-zugferd-in-datev-buchungsstapel-extf-csv">XRechnung → DATEV Buchungsstapel (EXTF CSV) →</a>
+      </div>
+
+      <h2>Typische KoSIT XRechnung 3.0 Ablehnungsgründe zum Jahreswechsel 2027</h2>
+      <div class="table-box">
+        <div class="row"><strong>BR-DE-18 (#SKONTO# in BT-20)</strong><span>Jede Skonto-Zeile muss am Zeilenanfang stehen, Punkt statt Komma nutzen (PROZENT=2.00) und zwingend mit Zeilenumbruch (\n) enden.</span></div>
+        <div class="row"><strong>BR-DE-15 &amp; Leitweg-ID (BT-10)</strong><span>BT-10 (Käuferreferenz) ist Pflicht; bei Behördenrechnungen (B2G) wird die zweistellige ISO-7064-Mod-97-10-Prüfziffer validiert.</span></div>
+        <div class="row"><strong>BR-S-08 &amp; BT-149 Preisbasismenge</strong><span>Verwaiste 0,00-€-Steuergruppen (z. B. leere 7-%-Gruppe) in BG-23 sowie vergessene Division durch BT-149 (Preis pro 100 Stück) führen zur sofortigen Zurückweisung.</span></div>
+        <div class="row"><strong>GoBD-Unveränderbarkeit im Rechnungseingang</strong><span>Aktivieren Sie den GoBD-Strict-Mode, um fehlerhafte Lieferanten-XMLs unverändert abzuweisen; im Reparaturmodus wird jedes geänderte BT-Feld als Vorher/Nachher-Diff protokolliert.</span></div>
+      </div>
+
+      <h2>Normgerechte KoSIT BR-DE-18 #SKONTO#-Zeile in OASIS UBL (BT-20)</h2>
+      <pre><code>&lt;cac:PaymentTerms&gt;
+  &lt;cbc:Note&gt;Zahlbar innerhalb von 30 Tagen netto.
+#SKONTO#TAGE=14#PROZENT=2.00#
+&lt;/cbc:Note&gt;
+&lt;/cac:PaymentTerms&gt;</code></pre>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq"><h3>Werden meine Rechnungsdaten an einen Server übertragen?</h3><p>Nein. Die komplette XML- und PDF/A-3b-Verarbeitung läuft lokal im Arbeitsspeicher Ihres Browsers (DSGVO- und geschäftsgeheimnissicher, ohne Cloud-Speicherung).</p></div>
+      <div class="faq"><h3>Unterstützt der Viewer sowohl UBL 2.1 als auch UN/CEFACT CII?</h3><p>Ja. XRechnung UBL (Invoice &amp; CreditNote 381), XRechnung CII, ZUGFeRD 2.4 PDF/A-3b, Peppol BIS 3.0 sowie KSeF, FatturaPA und Facturae werden automatisch erkannt.</p></div>
+
+      <nav class="nav-bottom" aria-label="Related EN 16931 Guides">
+        <a href="https://francis-lhj1994.github.io/">← All 39 Tools &amp; 23 Test Vectors Hub</a>
+        <a href="https://francis-lhj1994.github.io/de-e-rechnung-2027-xrechnung-zugferd-testdateien.html">🇩🇪 DE 2027 Hub</a>
+        <a href="https://francis-lhj1994.github.io/nl-peppol-ubl-naar-pdf-voorbeeld-xml-2027.html">🇧🇪 NL/BE Peppol Hub</a>
+        <a href="https://francis-lhj1994.github.io/fr-factur-x-2027-peppol-vers-pdf-exemples-xml.html">🇫🇷 FR Factur-X Hub</a>
+        <a href="https://francis-lhj1994.github.io/eu-einvoice-xrechnung-peppol-guide-for-non-eu-exporters.html">🌍 Non-EU Exporter Guide</a>
+        <a href="https://francis-lhj1994.github.io/eu-xrechnung-peppol-for-exporters-zh.html">🇨🇳 跨境外贸中文指南</a>
+        <a href="https://github.com/francis-lhj1994/eu-einvoice-samples">📦 23 SHA-256 XML/PDF Corpus</a>
+      </nav>
+    </div>
+  </body>
+</html>

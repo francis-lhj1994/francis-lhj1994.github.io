@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leitweg-ID Prüfziffer Rechner &amp; Validator online (XRechnung BT-10 · Mod 97-10)</title>
+    <meta name="description" content="Kostenloser Leitweg-ID Prüfziffer-Rechner &amp; Validator nach KoSIT XRechnung 3.0 (ISO 7064 Mod 97-10): Grobadressierung, Feinadressierung &amp; 2-stellige Prüfziffer sofort lokal berechnen." />
+    <link rel="canonical" href="https://francis-lhj1994.github.io/leitweg-id-pruefziffer-rechner.html" />
+    <meta property="og:title" content="Leitweg-ID Prüfziffer Rechner &amp; Validator online (XRechnung BT-10 · Mod 97-10)" />
+    <meta property="og:description" content="Kostenloser Leitweg-ID Prüfziffer-Rechner &amp; Validator nach KoSIT XRechnung 3.0 (ISO 7064 Mod 97-10): Grobadressierung, Feinadressierung &amp; 2-stellige Prüfziffer sofort lokal berechnen." />
+    <meta property="og:url" content="https://francis-lhj1994.github.io/leitweg-id-pruefziffer-rechner.html" />
+    <meta property="og:image" content="https://levelpdf.com/api/v1/og.png?path=%2F" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Was passiert, wenn die Feinadressierung Buchstaben enthält?","acceptedAnswer":{"@type":"Answer","text":"Analog zur IBAN-Prüfziffer (ISO 13616) wird jeder Buchstabe A–Z vor der Modulo-97-Operation in seine zweistellige Zahl 10–35 umgewandelt."}},{"@type":"Question","name":"Kann ich die Leitweg-ID auch per CLI oder MCP-Agenten berechnen?","acceptedAnswer":{"@type":"Answer","text":"Ja: npx github:francis-lhj1994/en16931-cli oder über das Tool compute_german_leitweg_id auf https://levelpdf.com/mcp."}}]}</script>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; background: #070b14; color: #f8fafc; line-height: 1.6; }
+      a { color: #60a5fa; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 68px; }
+      .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; font-size: 12px; font-weight: 700; }
+      h1 { font-size: clamp(26px, 3.8vw, 38px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+      h1 span { color: #3b82f6; display: block; }
+      .lead { color: #cbd5e1; font-size: 15.5px; margin: 0 0 22px; }
+      .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+      .btn-p, .btn-s { display: inline-flex; align-items: center; padding: 11px 17px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; }
+      .btn-p { background: #2563eb; color: #fff; }
+      .btn-s { background: #0f172a; color: #e2e8f0; border: 1px solid #1e293b; }
+      .btn-p:hover, .btn-s:hover { opacity: 0.92; }
+      h2 { font-size: 19px; margin: 30px 0 12px; color: #f1f5f9; }
+      .table-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 13px; overflow: hidden; }
+      .row { padding: 14px 16px; border-bottom: 1px solid #1e293b; }
+      .row:last-child { border-bottom: none; }
+      .row strong { display: block; color: #f8fafc; font-size: 14.5px; margin-bottom: 3px; }
+      .row span { color: #94a3b8; font-size: 13.5px; }
+      pre { background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 15px; overflow-x: auto; font-size: 12.5px; color: #bae6fd; line-height: 1.5; }
+      .faq { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 15px 17px; margin-bottom: 10px; }
+      .faq h3 { margin: 0 0 6px; font-size: 15px; color: #f8fafc; }
+      .faq p { margin: 0; font-size: 13.5px; color: #94a3b8; }
+      .nav-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid #1e293b; font-size: 13px; color: #94a3b8; display: flex; flex-wrap: wrap; gap: 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="badge">ISO 7064 Mod 97-10 Prüfziffer · Alle 16 Bundesländer &amp; Bund (991/992/993)</div>
+      <h1>Leitweg-ID Prüfziffer Rechner <span>&amp; KoSIT BT-10 Validator (Mod 97-10)</span></h1>
+      <p class="lead">Bei elektronischen Rechnungen an öffentliche Auftraggeber (Bund, Länder, Kommunen – ZRE / OZG-RE) muss im Feld BT-10 (BuyerReference) eine mathematisch gültige Leitweg-ID stehen. Eine falsche zweistellige Prüfziffer löst sofort den KoSIT-Fehler BR-DE-LEITWEG-97 aus.</p>
+      <div class="ctas">
+        <a class="btn-p" href="https://levelpdf.com/de/leitweg-id-pruefen-rechner">Leitweg-ID Prüfziffer jetzt prüfen / berechnen →</a>
+        <a class="btn-s" href="https://levelpdf.com/de/xrechnung-zugferd-anzeigen?sample=xrechnung-3-b2g-ubl">Gültige B2G-Muster-XRechnung (München 09162000) öffnen →</a>
+        <a class="btn-s" href="https://levelpdf.com/de/ust-idnr-peppol-endpoint-pruefziffer-rechner">USt-IdNr. &amp; Peppol-Endpoint Prüfziffer-Rechner →</a>
+      </div>
+
+      <h2>Aufbau &amp; ISO 7064 Mod 97-10 Berechnung einer deutschen Leitweg-ID</h2>
+      <div class="table-box">
+        <div class="row"><strong>1. Grobadressierung (bis 12 Stellen)</strong><span>Gemeindeschlüssel / Bundesland-Präfix (z. B. 09 = Bayern, 05 = NRW, 11 = Berlin, 02 = Hamburg, 991/992/993 = Bundesverwaltung).</span></div>
+        <div class="row"><strong>2. Feinadressierung (optional, bis 30 Zeichen)</strong><span>Behördeninterne Dienststellen- oder Kostenstellennummer (Alphanumerisch A–Z, 0–9), getrennt durch Bindestrich.</span></div>
+        <div class="row"><strong>3. Zweistellige Prüfziffer (ISO 7064 Mod 97-10)</strong><span>Grobadressierung + Feinadressierung werden zusammengeführt (Buchstaben A=10 … Z=35), mit „00“ ergänzt und nach 98 − (Zahl mod 97) zweistellig berechnet.</span></div>
+        <div class="row"><strong>B2B vs. B2G in BT-10 ab 01.01.2027</strong><span>Im reinen B2B-Geschäftsverkehr ist keine Behörden-Leitweg-ID nötig, aber BT-10 (BR-DE-15) muss dennoch mit Bestellnummer, Kostenstelle oder „B2B“ gefüllt sein.</span></div>
+      </div>
+
+      <h2>JavaScript / TypeScript Referenzformel für die Leitweg-ID Prüfziffer</h2>
+      <pre><code>function computeLeitwegCheckDigits(coarse, fine = '') {
+  const clean = (coarse + fine).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const digits = clean.replace(/[A-Z]/g, (ch) =&gt; String(ch.charCodeAt(0) - 55)) + '00';
+  let rem = 0n;
+  for (const d of digits) rem = (rem * 10n + BigInt(d)) % 97n;
+  return String(98n - rem).padStart(2, '0');
+}</code></pre>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq"><h3>Was passiert, wenn die Feinadressierung Buchstaben enthält?</h3><p>Analog zur IBAN-Prüfziffer (ISO 13616) wird jeder Buchstabe A–Z vor der Modulo-97-Operation in seine zweistellige Zahl 10–35 umgewandelt.</p></div>
+      <div class="faq"><h3>Kann ich die Leitweg-ID auch per CLI oder MCP-Agenten berechnen?</h3><p>Ja: npx github:francis-lhj1994/en16931-cli oder über das Tool compute_german_leitweg_id auf https://levelpdf.com/mcp.</p></div>
+
+      <nav class="nav-bottom" aria-label="Related EN 16931 Guides">
+        <a href="https://francis-lhj1994.github.io/">← All 39 Tools &amp; 23 Test Vectors Hub</a>
+        <a href="https://francis-lhj1994.github.io/de-e-rechnung-2027-xrechnung-zugferd-testdateien.html">🇩🇪 DE 2027 Hub</a>
+        <a href="https://francis-lhj1994.github.io/nl-peppol-ubl-naar-pdf-voorbeeld-xml-2027.html">🇧🇪 NL/BE Peppol Hub</a>
+        <a href="https://francis-lhj1994.github.io/fr-factur-x-2027-peppol-vers-pdf-exemples-xml.html">🇫🇷 FR Factur-X Hub</a>
+        <a href="https://francis-lhj1994.github.io/eu-einvoice-xrechnung-peppol-guide-for-non-eu-exporters.html">🌍 Non-EU Exporter Guide</a>
+        <a href="https://francis-lhj1994.github.io/eu-xrechnung-peppol-for-exporters-zh.html">🇨🇳 跨境外贸中文指南</a>
+        <a href="https://github.com/francis-lhj1994/eu-einvoice-samples">📦 23 SHA-256 XML/PDF Corpus</a>
+      </nav>
+    </div>
+  </body>
+</html>

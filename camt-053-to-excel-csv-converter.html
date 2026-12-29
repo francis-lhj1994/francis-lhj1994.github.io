@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Convert ISO 20022 camt.053 Bank Statement XML to Excel, CSV &amp; DATEV Locally</title>
+    <meta name="description" content="Free local browser converter for ISO 20022 camt.053.001.02 &amp; camt.053.001.08 bank statement XML files to Excel/CSV and DATEV bank ledger, with automatic EN 16931 &amp; BR-DE-18 Skonto invoice reconciliation." />
+    <link rel="canonical" href="https://francis-lhj1994.github.io/camt-053-to-excel-csv-converter.html" />
+    <meta property="og:title" content="Convert ISO 20022 camt.053 Bank Statement XML to Excel, CSV &amp; DATEV Locally" />
+    <meta property="og:description" content="Free local browser converter for ISO 20022 camt.053.001.02 &amp; camt.053.001.08 bank statement XML files to Excel/CSV and DATEV bank ledger, with automatic EN 16931 &amp; BR-DE-18 Skonto invoice reconciliation." />
+    <meta property="og:url" content="https://francis-lhj1994.github.io/camt-053-to-excel-csv-converter.html" />
+    <meta property="og:image" content="https://levelpdf.com/api/v1/og.png?path=%2F" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which camt.053 schema versions are supported?","acceptedAnswer":{"@type":"Answer","text":"Both camt.053.001.02 (legacy SEPA corporate banking) and camt.053.001.08 (current EPC / German DK / CGI-MP ISO 20022 standard) are parsed automatically."}},{"@type":"Question","name":"Does it recognize cash discounts (Skonto) so 2% deductions do not stay open as underpaid?","acceptedAnswer":{"@type":"Answer","text":"Yes. When an invoice carries a BR-DE-18 #SKONTO# clause (or standard Skonto percentage) and payment arrives within the discount days, it classifies the invoice as PAID_SKONTO."}}]}</script>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; background: #070b14; color: #f8fafc; line-height: 1.6; }
+      a { color: #60a5fa; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 68px; }
+      .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; font-size: 12px; font-weight: 700; }
+      h1 { font-size: clamp(26px, 3.8vw, 38px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+      h1 span { color: #3b82f6; display: block; }
+      .lead { color: #cbd5e1; font-size: 15.5px; margin: 0 0 22px; }
+      .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+      .btn-p, .btn-s { display: inline-flex; align-items: center; padding: 11px 17px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; }
+      .btn-p { background: #2563eb; color: #fff; }
+      .btn-s { background: #0f172a; color: #e2e8f0; border: 1px solid #1e293b; }
+      .btn-p:hover, .btn-s:hover { opacity: 0.92; }
+      h2 { font-size: 19px; margin: 30px 0 12px; color: #f1f5f9; }
+      .table-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 13px; overflow: hidden; }
+      .row { padding: 14px 16px; border-bottom: 1px solid #1e293b; }
+      .row:last-child { border-bottom: none; }
+      .row strong { display: block; color: #f8fafc; font-size: 14.5px; margin-bottom: 3px; }
+      .row span { color: #94a3b8; font-size: 13.5px; }
+      pre { background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 15px; overflow-x: auto; font-size: 12.5px; color: #bae6fd; line-height: 1.5; }
+      .faq { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 15px 17px; margin-bottom: 10px; }
+      .faq h3 { margin: 0 0 6px; font-size: 15px; color: #f8fafc; }
+      .faq p { margin: 0; font-size: 13.5px; color: #94a3b8; }
+      .nav-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid #1e293b; font-size: 13px; color: #94a3b8; display: flex; flex-wrap: wrap; gap: 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="badge">MT940 Replacement · ISO 20022 camt.053.001.02 / .08 · Auto-Match AR/AP Invoices</div>
+      <h1>ISO 20022 camt.053 XML <span>to Excel, CSV &amp; Invoice Reconciler</span></h1>
+      <p class="lead">European banks have retired legacy SWIFT MT940 statements in favor of ISO 20022 camt.053 XML. Convert camt.053.001.02 and camt.053.001.08 bank statements into clean Excel-ready CSV ledgers and automatically match incoming payments (including 2% BR-DE-18 Skonto cash discounts) against open XRechnung, ZUGFeRD, and Peppol invoices — 100% offline in browser RAM.</p>
+      <div class="ctas">
+        <a class="btn-p" href="https://levelpdf.com/en/camt053-bank-statement-xml-to-excel-csv-einvoice-reconciler">Open camt.053 → Excel / CSV &amp; Reconciler →</a>
+        <a class="btn-s" href="https://levelpdf.com/en/camt053-bank-statement-xml-to-excel-csv-einvoice-reconciler?sample=iso20022-camt053-v08-xml">Load Sample camt.053.001.08 Bank Statement →</a>
+        <a class="btn-s" href="https://levelpdf.com/de/camt053-kontoauszug-xml-in-excel-csv-datev-rechnungsabgleich">Deutsche Version: camt.053 → Excel &amp; DATEV →</a>
+      </div>
+
+      <h2>How camt.053 Entries Map to Accounting &amp; Invoice Reconciliation</h2>
+      <div class="table-box">
+        <div class="row"><strong>Opening &amp; Closing Balances (Bal / OPBD &amp; CLBD)</strong><span>Verifies exact cent continuity: Opening Balance + Total Credits (CRDT) − Total Debits (DBIT) = Closing Balance.</span></div>
+        <div class="row"><strong>Batch De-Consolidation (Ntry -&gt; NtryDtls -&gt; TxDtls)</strong><span>Splits bundled SEPA collective credits/debits into individual counterparty transactions with EndToEndId, IBAN, and remittance text.</span></div>
+        <div class="row"><strong>4-Tier Deterministic E-Invoice Matching</strong><span>Matches by ISO 11649 RF SCOR reference, exact invoice ID (BT-1) in Ustrd remittance, Counterparty IBAN + exact amount, and BR-DE-18 Skonto window (e.g. 98% paid within 14 days -&gt; PAID_SKONTO).</span></div>
+        <div class="row"><strong>Zero Bank-Data Upload</strong><span>Bank statements contain every salary, supplier, and customer IBAN in your company — processing runs strictly inside local browser RAM with zero server transmission.</span></div>
+      </div>
+
+      <h2>ISO 20022 camt.053.001.08 Credit Entry Structure</h2>
+      <pre><code>&lt;Ntry&gt;
+  &lt;Amt Ccy=&quot;EUR&quot;&gt;5712.00&lt;/Amt&gt;
+  &lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;
+  &lt;Sts&gt;&lt;Cd&gt;BOOK&lt;/Cd&gt;&lt;/Sts&gt;
+  &lt;BookgDt&gt;&lt;Dt&gt;2026-12-28&lt;/Dt&gt;&lt;/BookgDt&gt;
+  &lt;NtryDtls&gt;&lt;TxDtls&gt;
+    &lt;RmtInf&gt;&lt;Ustrd&gt;XR-2026-0891&lt;/Ustrd&gt;&lt;/RmtInf&gt;
+  &lt;/TxDtls&gt;&lt;/NtryDtls&gt;
+&lt;/Ntry&gt;</code></pre>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq"><h3>Which camt.053 schema versions are supported?</h3><p>Both camt.053.001.02 (legacy SEPA corporate banking) and camt.053.001.08 (current EPC / German DK / CGI-MP ISO 20022 standard) are parsed automatically.</p></div>
+      <div class="faq"><h3>Does it recognize cash discounts (Skonto) so 2% deductions do not stay open as underpaid?</h3><p>Yes. When an invoice carries a BR-DE-18 #SKONTO# clause (or standard Skonto percentage) and payment arrives within the discount days, it classifies the invoice as PAID_SKONTO.</p></div>
+
+      <nav class="nav-bottom" aria-label="Related EN 16931 Guides">
+        <a href="https://francis-lhj1994.github.io/">← All 39 Tools &amp; 23 Test Vectors Hub</a>
+        <a href="https://francis-lhj1994.github.io/de-e-rechnung-2027-xrechnung-zugferd-testdateien.html">🇩🇪 DE 2027 Hub</a>
+        <a href="https://francis-lhj1994.github.io/nl-peppol-ubl-naar-pdf-voorbeeld-xml-2027.html">🇧🇪 NL/BE Peppol Hub</a>
+        <a href="https://francis-lhj1994.github.io/fr-factur-x-2027-peppol-vers-pdf-exemples-xml.html">🇫🇷 FR Factur-X Hub</a>
+        <a href="https://francis-lhj1994.github.io/eu-einvoice-xrechnung-peppol-guide-for-non-eu-exporters.html">🌍 Non-EU Exporter Guide</a>
+        <a href="https://francis-lhj1994.github.io/eu-xrechnung-peppol-for-exporters-zh.html">🇨🇳 跨境外贸中文指南</a>
+        <a href="https://github.com/francis-lhj1994/eu-einvoice-samples">📦 23 SHA-256 XML/PDF Corpus</a>
+      </nav>
+    </div>
+  </body>
+</html>

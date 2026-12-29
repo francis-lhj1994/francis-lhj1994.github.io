@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gratis Belgische Peppol BIS 3.0 (KBO 0208) Factuur Validator &amp; UBL-naar-PDF Converter</title>
+    <meta name="description" content="Valideer Belgische en Nederlandse Peppol BIS Billing 3.0 UBL 2.1 e-facturen (KBO/BCE 0208 endpoint, Mod-97 BTW, gestructureerde mededeling / RF) en converteer UBL XML lokaal naar A4 PDF." />
+    <link rel="canonical" href="https://francis-lhj1994.github.io/peppol-0208-belgie-factuur-validator.html" />
+    <meta property="og:title" content="Gratis Belgische Peppol BIS 3.0 (KBO 0208) Factuur Validator &amp; UBL-naar-PDF Converter" />
+    <meta property="og:description" content="Valideer Belgische en Nederlandse Peppol BIS Billing 3.0 UBL 2.1 e-facturen (KBO/BCE 0208 endpoint, Mod-97 BTW, gestructureerde mededeling / RF) en converteer UBL XML lokaal naar A4 PDF." />
+    <meta property="og:url" content="https://francis-lhj1994.github.io/peppol-0208-belgie-factuur-validator.html" />
+    <meta property="og:image" content="https://levelpdf.com/api/v1/og.png?path=%2F" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Worden mijn Peppol UBL-facturen naar een externe server gestuurd?","acceptedAnswer":{"@type":"Answer","text":"Nee. Alle validaties en PDF-conversies draaien 100% lokaal in het werkgeheugen van uw browser (geen account, geen upload)."}},{"@type":"Question","name":"Kan ik ook een gewone PDF-factuur omzetten naar Peppol UBL XML?","acceptedAnswer":{"@type":"Answer","text":"Ja, gebruik de PDF-naar-Peppol-UBL & Factur-X converter op LevelPDF.com om velden lokaal uit uw PDF te lezen en als geldig UBL 2.1 XML-bestand te exporteren."}}]}</script>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; background: #070b14; color: #f8fafc; line-height: 1.6; }
+      a { color: #60a5fa; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 68px; }
+      .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; font-size: 12px; font-weight: 700; }
+      h1 { font-size: clamp(26px, 3.8vw, 38px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+      h1 span { color: #3b82f6; display: block; }
+      .lead { color: #cbd5e1; font-size: 15.5px; margin: 0 0 22px; }
+      .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+      .btn-p, .btn-s { display: inline-flex; align-items: center; padding: 11px 17px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; }
+      .btn-p { background: #2563eb; color: #fff; }
+      .btn-s { background: #0f172a; color: #e2e8f0; border: 1px solid #1e293b; }
+      .btn-p:hover, .btn-s:hover { opacity: 0.92; }
+      h2 { font-size: 19px; margin: 30px 0 12px; color: #f1f5f9; }
+      .table-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 13px; overflow: hidden; }
+      .row { padding: 14px 16px; border-bottom: 1px solid #1e293b; }
+      .row:last-child { border-bottom: none; }
+      .row strong { display: block; color: #f8fafc; font-size: 14.5px; margin-bottom: 3px; }
+      .row span { color: #94a3b8; font-size: 13.5px; }
+      pre { background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 15px; overflow-x: auto; font-size: 12.5px; color: #bae6fd; line-height: 1.5; }
+      .faq { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 15px 17px; margin-bottom: 10px; }
+      .faq h3 { margin: 0 0 6px; font-size: 15px; color: #f8fafc; }
+      .faq p { margin: 0; font-size: 13.5px; color: #94a3b8; }
+      .nav-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid #1e293b; font-size: 13px; color: #94a3b8; display: flex; flex-wrap: wrap; gap: 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="badge">0 Bytes Geüpload · 100% Lokaal Browser-RAM · Belgische B2B Peppol-Verplichting (KBO 0208)</div>
+      <h1>Belgische &amp; NL Peppol BIS 3.0 <span>KBO 0208 Validator &amp; UBL-naar-PDF</span></h1>
+      <p class="lead">Voor Belgische B2B-transacties is gestructureerde elektronische facturatie via Peppol BIS Billing 3.0 (OASIS UBL 2.1) de verplichte standaard. Controleer uw 10-cijferig KBO/BCE-ondernemingsnummer (schemeID=&quot;0208&quot;), vermijd verboden lege UBL-tags (PEPPOL-EN16931-R008) en zet ontvangen UBL-bestanden lokaal om naar afdrukbare A4-PDF’s met SEPA-QR.</p>
+      <div class="ctas">
+        <a class="btn-p" href="https://levelpdf.com/nl/peppol-ubl-naar-pdf">Open Peppol UBL → PDF &amp; 0208 Validator →</a>
+        <a class="btn-s" href="https://levelpdf.com/nl/peppol-ubl-naar-pdf?sample=peppol-be-0208-ubl">Open Belgisch Peppol 0208 Voorbeeldbestand →</a>
+        <a class="btn-s" href="https://levelpdf.com/en/en16931-xml-validator?sample=negative-forbidden-peppol-r008-empty">Test Verboden Lege XML-Tag (R008 ERROR) →</a>
+        <a class="btn-s" href="https://levelpdf.com/nl/bulk-peppol-xml-naar-pdf-batch-validator">Bulk 1–500 Peppol XML → A4 PDF (.ZIP) →</a>
+      </div>
+
+      <h2>4 Veelvoorkomende Peppol BIS 3.0 Fouten bij Belgische &amp; NL Ondernemingen</h2>
+      <div class="table-box">
+        <div class="row"><strong>KBO 0208 Zonder &quot;BE&quot;-Prefix vs. BTW-Nummer met &quot;BE&quot;</strong><span>In &lt;cbc:EndpointID schemeID=&quot;0208&quot;&gt; staan exact 10 cijfers (bv. 0403170701 zonder BE), terwijl &lt;cac:PartyTaxScheme&gt;&lt;cbc:CompanyID&gt; wél BE0403170701 vereist.</span></div>
+        <div class="row"><strong>Verboden Lege XML-Elementen (PEPPOL-EN16931-R008)</strong><span>Zelfsluitende of lege tags zoals &lt;cbc:AccountingCost/&gt; of &lt;cbc:Note&gt;&lt;/cbc:Note&gt; veroorzaken een harde FATAL/ERROR-afwijzing op elk Peppol Access Point.</span></div>
+        <div class="row"><strong>Verplichte BT-10 BuyerReference of BT-13 OrderReference (R003)</strong><span>Elke Peppol-factuur moet minstens een BuyerReference of een OrderReference/ID bevatten.</span></div>
+        <div class="row"><strong>Mod-97 Controle op KBO/BTW &amp; Gestructureerde Mededeling</strong><span>De laatste 2 cijfers van een Belgisch 10-cijferig KBO-nummer zijn gelijk aan 97 − (eerste 8 cijfers mod 97).</span></div>
+      </div>
+
+      <h2>Correcte Belgische Peppol 0208 EndpointID vs. BTW-Registratie in UBL 2.1</h2>
+      <pre><code>&lt;cac:Party&gt;
+  &lt;cbc:EndpointID schemeID=&quot;0208&quot;&gt;0403170701&lt;/cbc:EndpointID&gt;
+  &lt;cac:PartyTaxScheme&gt;
+    &lt;cbc:CompanyID&gt;BE0403170701&lt;/cbc:CompanyID&gt;
+    &lt;cac:TaxScheme&gt;&lt;cbc:ID&gt;VAT&lt;/cbc:ID&gt;&lt;/cac:TaxScheme&gt;
+  &lt;/cac:PartyTaxScheme&gt;
+&lt;/cac:Party&gt;</code></pre>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq"><h3>Worden mijn Peppol UBL-facturen naar een externe server gestuurd?</h3><p>Nee. Alle validaties en PDF-conversies draaien 100% lokaal in het werkgeheugen van uw browser (geen account, geen upload).</p></div>
+      <div class="faq"><h3>Kan ik ook een gewone PDF-factuur omzetten naar Peppol UBL XML?</h3><p>Ja, gebruik de PDF-naar-Peppol-UBL &amp; Factur-X converter op LevelPDF.com om velden lokaal uit uw PDF te lezen en als geldig UBL 2.1 XML-bestand te exporteren.</p></div>
+
+      <nav class="nav-bottom" aria-label="Related EN 16931 Guides">
+        <a href="https://francis-lhj1994.github.io/">← All 39 Tools &amp; 23 Test Vectors Hub</a>
+        <a href="https://francis-lhj1994.github.io/de-e-rechnung-2027-xrechnung-zugferd-testdateien.html">🇩🇪 DE 2027 Hub</a>
+        <a href="https://francis-lhj1994.github.io/nl-peppol-ubl-naar-pdf-voorbeeld-xml-2027.html">🇧🇪 NL/BE Peppol Hub</a>
+        <a href="https://francis-lhj1994.github.io/fr-factur-x-2027-peppol-vers-pdf-exemples-xml.html">🇫🇷 FR Factur-X Hub</a>
+        <a href="https://francis-lhj1994.github.io/eu-einvoice-xrechnung-peppol-guide-for-non-eu-exporters.html">🌍 Non-EU Exporter Guide</a>
+        <a href="https://francis-lhj1994.github.io/eu-xrechnung-peppol-for-exporters-zh.html">🇨🇳 跨境外贸中文指南</a>
+        <a href="https://github.com/francis-lhj1994/eu-einvoice-samples">📦 23 SHA-256 XML/PDF Corpus</a>
+      </nav>
+    </div>
+  </body>
+</html>

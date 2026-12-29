@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How Non-EU Exporters Send Compliant XRechnung 3.0, ZUGFeRD &amp; Peppol E-Invoices (2027)</title>
+    <meta name="description" content="Practical technical guide and free zero-upload generator for US, UK, Swiss, and APAC suppliers asked by German, Belgian, or French B2B customers for XRechnung 3.0, ZUGFeRD PDF/A-3b, or Peppol UBL XML in 2027." />
+    <link rel="canonical" href="https://francis-lhj1994.github.io/eu-einvoice-xrechnung-peppol-guide-for-non-eu-exporters.html" />
+    <meta property="og:title" content="How Non-EU Exporters Send Compliant XRechnung 3.0, ZUGFeRD &amp; Peppol E-Invoices (2027)" />
+    <meta property="og:description" content="Practical technical guide and free zero-upload generator for US, UK, Swiss, and APAC suppliers asked by German, Belgian, or French B2B customers for XRechnung 3.0, ZUGFeRD PDF/A-3b, or Peppol UBL XML in 2027." />
+    <meta property="og:url" content="https://francis-lhj1994.github.io/eu-einvoice-xrechnung-peppol-guide-for-non-eu-exporters.html" />
+    <meta property="og:image" content="https://levelpdf.com/api/v1/og.png?path=%2F" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are non-EU suppliers legally subject to Germany’s domestic § 14 UStG mandate?","acceptedAnswer":{"@type":"Answer","text":"Germany’s statutory issuance mandate primarily targets domestic B2B transactions between German-established businesses, while many large German/Belgian corporate AP portals contractually require XRechnung or ZUGFeRD PDF/A-3b from foreign suppliers too so they have one automated AP pipeline."}},{"@type":"Question","name":"Can I invoice in USD, GBP, or CHF under EN 16931?","acceptedAnswer":{"@type":"Answer","text":"Yes. EN 16931 supports any valid ISO 4217 3-letter currency code (EUR, USD, GBP, CHF, SGD, HKD, CNY/PLN, etc.) in BT-5."}}]}</script>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; background: #070b14; color: #f8fafc; line-height: 1.6; }
+      a { color: #60a5fa; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 68px; }
+      .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; font-size: 12px; font-weight: 700; }
+      h1 { font-size: clamp(26px, 3.8vw, 38px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+      h1 span { color: #3b82f6; display: block; }
+      .lead { color: #cbd5e1; font-size: 15.5px; margin: 0 0 22px; }
+      .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+      .btn-p, .btn-s { display: inline-flex; align-items: center; padding: 11px 17px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; }
+      .btn-p { background: #2563eb; color: #fff; }
+      .btn-s { background: #0f172a; color: #e2e8f0; border: 1px solid #1e293b; }
+      .btn-p:hover, .btn-s:hover { opacity: 0.92; }
+      h2 { font-size: 19px; margin: 30px 0 12px; color: #f1f5f9; }
+      .table-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 13px; overflow: hidden; }
+      .row { padding: 14px 16px; border-bottom: 1px solid #1e293b; }
+      .row:last-child { border-bottom: none; }
+      .row strong { display: block; color: #f8fafc; font-size: 14.5px; margin-bottom: 3px; }
+      .row span { color: #94a3b8; font-size: 13.5px; }
+      pre { background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 15px; overflow-x: auto; font-size: 12.5px; color: #bae6fd; line-height: 1.5; }
+      .faq { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 15px 17px; margin-bottom: 10px; }
+      .faq h3 { margin: 0 0 6px; font-size: 15px; color: #f8fafc; }
+      .faq p { margin: 0; font-size: 13.5px; color: #94a3b8; }
+      .nav-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid #1e293b; font-size: 13px; color: #94a3b8; display: flex; flex-wrap: wrap; gap: 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="badge">Non-EU Suppliers (US · UK · APAC · CH) → German XRechnung 3.0 &amp; Belgian Peppol 2027</div>
+      <h1>Non-EU Exporter Guide (2027): <span>Creating XRechnung 3.0, ZUGFeRD &amp; Peppol XML Without an EU ERP</span></h1>
+      <p class="lead">As German, Belgian, and French corporate buyers standardize 100% of their Accounts Payable ingestion on EN 16931 XML and hybrid PDF/A-3b in January 2027, thousands of US, UK, Swiss, and Asia-Pacific exporters are being asked to submit XRechnung 3.0, ZUGFeRD 2.4 PDF/A-3b, or Peppol BIS 3.0 UBL instead of plain PDFs. Here is how non-EU suppliers pass EN 16931 validation cleanly without an EU VAT number.</p>
+      <div class="ctas">
+        <a class="btn-p" href="https://levelpdf.com/en/free-einvoice-generator">Generate Compliant XRechnung / ZUGFeRD / Peppol Free →</a>
+        <a class="btn-s" href="https://levelpdf.com/en/pdf-to-factur-x-zugferd">Convert Your Existing PDF Invoice → XRechnung / ZUGFeRD →</a>
+        <a class="btn-s" href="https://levelpdf.com/en/csv-excel-to-xrechnung-facturx">Convert Excel / CSV → XRechnung &amp; Peppol XML →</a>
+        <a class="btn-s" href="https://francis-lhj1994.github.io/eu-xrechnung-peppol-for-exporters-zh.html">中文指南 (Simplified Chinese Exporter Guide) →</a>
+      </div>
+
+      <h2>4 EN 16931 Rules Non-EU Exporters Must Set Correctly</h2>
+      <div class="table-box">
+        <div class="row"><strong>1. Satisfying BR-CO-26 Without an EU VAT ID</strong><span>EN 16931 rule BR-CO-26 requires AT LEAST ONE of: Seller VAT ID (BT-31), Seller Tax Registration ID (BT-32), or Seller Legal Registration ID (BT-30 — e.g. US EIN, UK Companies House number, Swiss UID, or Unified Social Credit Code).</span></div>
+        <div class="row"><strong>2. Correct 0% VAT Category Code (G vs. AE vs. O)</strong><span>Use Category &quot;G&quot; (Free export item, 0%, VATEX-EU-G) for physical goods exported from outside the EU into the EU, or Category &quot;AE&quot; (0% Reverse Charge, Art. 196) / &quot;O&quot; (Outside scope) for cross-border B2B services per your tax advisor.</span></div>
+        <div class="row"><strong>3. Buyer Reference / PO Number (BT-10)</strong><span>German XRechnung (BR-DE-15) and Peppol (R003) reject invoices missing BT-10. Always put your German/Belgian buyer’s Purchase Order (PO) number or cost-center reference in BuyerReference (BT-10).</span></div>
+        <div class="row"><strong>4. Hybrid ZUGFeRD 2.4 PDF/A-3b for Email Delivery</strong><span>If you send invoices by email rather than a Peppol Access Point, export ZUGFeRD 2.4 / Factur-X 1.07 Hybrid PDF/A-3b: your buyer gets both a readable A4 PDF and the machine-readable EN 16931 XML embedded inside.</span></div>
+      </div>
+
+      <h2>Valid Non-EU Seller Block (Satisfying BR-CO-26 via BT-30 Legal Registration ID)</h2>
+      <pre><code>&lt;cac:AccountingSupplierParty&gt;
+  &lt;cac:Party&gt;
+    &lt;cbc:EndpointID schemeID=&quot;EM&quot;&gt;ar-billing@pacific-precision-mfg.example&lt;/cbc:EndpointID&gt;
+    &lt;cac:PostalAddress&gt;
+      &lt;cbc:StreetName&gt;880 Harbor Industrial Pkwy&lt;/cbc:StreetName&gt;
+      &lt;cbc:CityName&gt;Singapore&lt;/cbc:CityName&gt;
+      &lt;cbc:PostalZone&gt;018956&lt;/cbc:PostalZone&gt;
+      &lt;cac:Country&gt;&lt;cbc:IdentificationCode&gt;SG&lt;/cbc:IdentificationCode&gt;&lt;/cac:Country&gt;
+    &lt;/cac:PostalAddress&gt;
+    &lt;cac:PartyLegalEntity&gt;
+      &lt;cbc:RegistrationName&gt;Pacific Precision Manufacturing Pte. Ltd.&lt;/cbc:RegistrationName&gt;
+      &lt;cbc:CompanyID&gt;201938471K&lt;/cbc:CompanyID&gt;
+    &lt;/cac:PartyLegalEntity&gt;
+  &lt;/cac:Party&gt;
+&lt;/cac:AccountingSupplierParty&gt;</code></pre>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq"><h3>Are non-EU suppliers legally subject to Germany’s domestic § 14 UStG mandate?</h3><p>Germany’s statutory issuance mandate primarily targets domestic B2B transactions between German-established businesses, while many large German/Belgian corporate AP portals contractually require XRechnung or ZUGFeRD PDF/A-3b from foreign suppliers too so they have one automated AP pipeline.</p></div>
+      <div class="faq"><h3>Can I invoice in USD, GBP, or CHF under EN 16931?</h3><p>Yes. EN 16931 supports any valid ISO 4217 3-letter currency code (EUR, USD, GBP, CHF, SGD, HKD, CNY/PLN, etc.) in BT-5.</p></div>
+
+      <nav class="nav-bottom" aria-label="Related EN 16931 Guides">
+        <a href="https://francis-lhj1994.github.io/">← All 39 Tools &amp; 23 Test Vectors Hub</a>
+        <a href="https://francis-lhj1994.github.io/de-e-rechnung-2027-xrechnung-zugferd-testdateien.html">🇩🇪 DE 2027 Hub</a>
+        <a href="https://francis-lhj1994.github.io/nl-peppol-ubl-naar-pdf-voorbeeld-xml-2027.html">🇧🇪 NL/BE Peppol Hub</a>
+        <a href="https://francis-lhj1994.github.io/fr-factur-x-2027-peppol-vers-pdf-exemples-xml.html">🇫🇷 FR Factur-X Hub</a>
+        <a href="https://francis-lhj1994.github.io/eu-einvoice-xrechnung-peppol-guide-for-non-eu-exporters.html">🌍 Non-EU Exporter Guide</a>
+        <a href="https://francis-lhj1994.github.io/eu-xrechnung-peppol-for-exporters-zh.html">🇨🇳 跨境外贸中文指南</a>
+        <a href="https://github.com/francis-lhj1994/eu-einvoice-samples">📦 23 SHA-256 XML/PDF Corpus</a>
+      </nav>
+    </div>
+  </body>
+</html>

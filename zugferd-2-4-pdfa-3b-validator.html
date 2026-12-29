@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZUGFeRD 2.4 &amp; Factur-X 1.07 ISO 19005-3 PDF/A-3b Validator &amp; Hybrid Builder</title>
+    <meta name="description" content="Validate and generate ZUGFeRD 2.4 &amp; Factur-X 1.07 EN 16931 hybrid ISO 19005-3 PDF/A-3b invoices locally in browser RAM: checks /Catalog /AF, sRGB ICC, FontFile2, XMP RDF, and PDF-vs-XML IBAN spoofing." />
+    <link rel="canonical" href="https://francis-lhj1994.github.io/zugferd-2-4-pdfa-3b-validator.html" />
+    <meta property="og:title" content="ZUGFeRD 2.4 &amp; Factur-X 1.07 ISO 19005-3 PDF/A-3b Validator &amp; Hybrid Builder" />
+    <meta property="og:description" content="Validate and generate ZUGFeRD 2.4 &amp; Factur-X 1.07 EN 16931 hybrid ISO 19005-3 PDF/A-3b invoices locally in browser RAM: checks /Catalog /AF, sRGB ICC, FontFile2, XMP RDF, and PDF-vs-XML IBAN spoofing." />
+    <meta property="og:url" content="https://francis-lhj1994.github.io/zugferd-2-4-pdfa-3b-validator.html" />
+    <meta property="og:image" content="https://levelpdf.com/api/v1/og.png?path=%2F" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why must AP teams compare visible PDF text against the embedded /AF XML?","acceptedAnswer":{"@type":"Answer","text":"Human approvers read the visual PDF page while SEPA pain.001 generators read BT-84 from the embedded XML. Comparing both blocks Business Email Compromise (BEC) IBAN-swap attacks."}},{"@type":"Question","name":"Can I convert a standard Word/ERP PDF invoice into PDF/A-3b?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the Plain PDF to Factur-X / ZUGFeRD tool to extract invoice fields locally and pack a compliant ISO 19005-3 PDF/A-3b hybrid document."}}]}</script>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; background: #070b14; color: #f8fafc; line-height: 1.6; }
+      a { color: #60a5fa; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 68px; }
+      .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; font-size: 12px; font-weight: 700; }
+      h1 { font-size: clamp(26px, 3.8vw, 38px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+      h1 span { color: #3b82f6; display: block; }
+      .lead { color: #cbd5e1; font-size: 15.5px; margin: 0 0 22px; }
+      .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+      .btn-p, .btn-s { display: inline-flex; align-items: center; padding: 11px 17px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; }
+      .btn-p { background: #2563eb; color: #fff; }
+      .btn-s { background: #0f172a; color: #e2e8f0; border: 1px solid #1e293b; }
+      .btn-p:hover, .btn-s:hover { opacity: 0.92; }
+      h2 { font-size: 19px; margin: 30px 0 12px; color: #f1f5f9; }
+      .table-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 13px; overflow: hidden; }
+      .row { padding: 14px 16px; border-bottom: 1px solid #1e293b; }
+      .row:last-child { border-bottom: none; }
+      .row strong { display: block; color: #f8fafc; font-size: 14.5px; margin-bottom: 3px; }
+      .row span { color: #94a3b8; font-size: 13.5px; }
+      pre { background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 15px; overflow-x: auto; font-size: 12.5px; color: #bae6fd; line-height: 1.5; }
+      .faq { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 15px 17px; margin-bottom: 10px; }
+      .faq h3 { margin: 0 0 6px; font-size: 15px; color: #f8fafc; }
+      .faq p { margin: 0; font-size: 13.5px; color: #94a3b8; }
+      .nav-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid #1e293b; font-size: 13px; color: #94a3b8; display: flex; flex-wrap: wrap; gap: 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="badge">ISO 19005-3 PDF/A-3b Container Audit · Embedded /AF XML · BEC IBAN Fraud Diff</div>
+      <h1>ZUGFeRD 2.4 &amp; Factur-X 1.07 <span>ISO 19005-3 PDF/A-3b Validator</span></h1>
+      <p class="lead">Attaching an XML file to a regular PDF does not make it a compliant ZUGFeRD 2.4 or Factur-X 1.07 hybrid e-invoice. Strict gateways (veraPDF, Mustangproject, Chorus Pro, DATEV) verify ISO 19005-3 PDF/A-3b container structures alongside EN 16931 Schematron math.</p>
+      <div class="ctas">
+        <a class="btn-p" href="https://levelpdf.com/en/en16931-xml-validator">Validate ZUGFeRD / Factur-X PDF/A-3b Locally →</a>
+        <a class="btn-s" href="https://levelpdf.com/de/xrechnung-zugferd-anzeigen?sample=zugferd-2-4-pdfa3b">Inspect Valid ZUGFeRD 2.4 PDF/A-3b Sample →</a>
+        <a class="btn-s" href="https://levelpdf.com/en/hybrid-pdf-xml-discrepancy-iban-fraud-checker?sample=negative-tampered-iban-pdfa3b">Test PDF-vs-XML IBAN Fraud Detector →</a>
+        <a class="btn-s" href="https://levelpdf.com/en/pdf-to-factur-x-zugferd">Convert Plain PDF → Hybrid ZUGFeRD PDF/A-3b →</a>
+      </div>
+
+      <h2>6 Mandatory ISO 19005-3 (PDF/A-3b) Checks Audited Locally</h2>
+      <div class="table-box">
+        <div class="row"><strong>Dual Attachment Linkage (FX-PDF-01/03)</strong><span>Embedded factur-x.xml / xrechnung.xml linked in BOTH /Catalog /AF and /Names /EmbeddedFiles with /AFRelationship /Alternative.</span></div>
+        <div class="row"><strong>Canonical Attachment Filename (FX-PDF-02)</strong><span>Exact filename factur-x.xml, zugferd-invoice.xml, or xrechnung.xml with /Subtype /text#2Fxml and /Params /ModDate.</span></div>
+        <div class="row"><strong>XMP RDF Extension Schema (FX-PDF-04)</strong><span>Uncompressed XMP metadata packet declaring pdfaid:part=3, pdfaid:conformance=B, and urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0#.</span></div>
+        <div class="row"><strong>sRGB OutputIntent, Unicode TTF &amp; IBAN Diff (FX-PDF-05)</strong><span>Embedded sRGB IEC61966-2.1 (/GTS_PDFA1) ICC profile, full FontFile2 TrueType streams, Trailer /ID, and visible PDF vs /AF XML IBAN verification.</span></div>
+      </div>
+
+      <h2>Required Factur-X 1.07 / ZUGFeRD 2.4 XMP RDF Identification Properties</h2>
+      <pre><code>&lt;rdf:Description rdf:about=&quot;&quot; xmlns:pdfaid=&quot;http://www.aiim.org/pdfa/ns/id/&quot;&gt;
+  &lt;pdfaid:part&gt;3&lt;/pdfaid:part&gt;
+  &lt;pdfaid:conformance&gt;B&lt;/pdfaid:conformance&gt;
+&lt;/rdf:Description&gt;
+&lt;rdf:Description rdf:about=&quot;&quot; xmlns:fx=&quot;urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0#&quot;&gt;
+  &lt;fx:DocumentType&gt;INVOICE&lt;/fx:DocumentType&gt;
+  &lt;fx:DocumentFileName&gt;factur-x.xml&lt;/fx:DocumentFileName&gt;
+  &lt;fx:Version&gt;1.0&lt;/fx:Version&gt;
+  &lt;fx:ConformanceLevel&gt;EN 16931&lt;/fx:ConformanceLevel&gt;
+&lt;/rdf:Description&gt;</code></pre>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq"><h3>Why must AP teams compare visible PDF text against the embedded /AF XML?</h3><p>Human approvers read the visual PDF page while SEPA pain.001 generators read BT-84 from the embedded XML. Comparing both blocks Business Email Compromise (BEC) IBAN-swap attacks.</p></div>
+      <div class="faq"><h3>Can I convert a standard Word/ERP PDF invoice into PDF/A-3b?</h3><p>Yes. Use the Plain PDF to Factur-X / ZUGFeRD tool to extract invoice fields locally and pack a compliant ISO 19005-3 PDF/A-3b hybrid document.</p></div>
+
+      <nav class="nav-bottom" aria-label="Related EN 16931 Guides">
+        <a href="https://francis-lhj1994.github.io/">← All 39 Tools &amp; 23 Test Vectors Hub</a>
+        <a href="https://francis-lhj1994.github.io/de-e-rechnung-2027-xrechnung-zugferd-testdateien.html">🇩🇪 DE 2027 Hub</a>
+        <a href="https://francis-lhj1994.github.io/nl-peppol-ubl-naar-pdf-voorbeeld-xml-2027.html">🇧🇪 NL/BE Peppol Hub</a>
+        <a href="https://francis-lhj1994.github.io/fr-factur-x-2027-peppol-vers-pdf-exemples-xml.html">🇫🇷 FR Factur-X Hub</a>
+        <a href="https://francis-lhj1994.github.io/eu-einvoice-xrechnung-peppol-guide-for-non-eu-exporters.html">🌍 Non-EU Exporter Guide</a>
+        <a href="https://francis-lhj1994.github.io/eu-xrechnung-peppol-for-exporters-zh.html">🇨🇳 跨境外贸中文指南</a>
+        <a href="https://github.com/francis-lhj1994/eu-einvoice-samples">📦 23 SHA-256 XML/PDF Corpus</a>
+      </nav>
+    </div>
+  </body>
+</html>

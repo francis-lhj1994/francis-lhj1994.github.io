@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2027年德国XRechnung 3.0 / ZUGFeRD PDF/A-3b与比利时Peppol电子发票跨境外贸免费生成与校验指南</title>
+    <meta name="description" content="面向中国及亚太跨境B2B外贸出口企业：免费在本地浏览器将普通PDF或Excel发票转换为符合欧盟EN 16931标准的德国XRechnung 3.0 XML、ZUGFeRD 2.4混合PDF/A-3b及比利时Peppol电子发票，免登录、零数据上传。" />
+    <link rel="canonical" href="https://francis-lhj1994.github.io/eu-xrechnung-peppol-for-exporters-zh.html" />
+    <meta property="og:title" content="2027年德国XRechnung 3.0 / ZUGFeRD PDF/A-3b与比利时Peppol电子发票跨境外贸免费生成与校验指南" />
+    <meta property="og:description" content="面向中国及亚太跨境B2B外贸出口企业：免费在本地浏览器将普通PDF或Excel发票转换为符合欧盟EN 16931标准的德国XRechnung 3.0 XML、ZUGFeRD 2.4混合PDF/A-3b及比利时Peppol电子发票，免登录、零数据上传。" />
+    <meta property="og:url" content="https://francis-lhj1994.github.io/eu-xrechnung-peppol-for-exporters-zh.html" />
+    <meta property="og:image" content="https://levelpdf.com/api/v1/og.png?path=%2F" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"发票里的客户名称、单价和银行账号会上传到服务器吗？","acceptedAnswer":{"@type":"Answer","text":"绝对不会。LevelPDF 所有 PDF 解析、XML 生成与 EN 16931 校验全部在您本地电脑浏览器的内存 (WebAssembly/JS) 中完成，0 字节文件上传，保护外贸客户商业机密。"}},{"@type":"Question","name":"支持美元 (USD) 或欧元 (EUR) 结算吗？","acceptedAnswer":{"@type":"Answer","text":"支持。EN 16931 标准允许在币种字段 (BT-5) 使用 EUR、USD、GBP、CHF、HKD 等标准 ISO 4217 货币代码；若买方要求 SEPA 转账二维码，建议使用 EUR 并填写收款 IBAN。"}}]}</script>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; background: #070b14; color: #f8fafc; line-height: 1.6; }
+      a { color: #60a5fa; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 68px; }
+      .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; font-size: 12px; font-weight: 700; }
+      h1 { font-size: clamp(26px, 3.8vw, 38px); line-height: 1.18; margin: 14px 0 12px; letter-spacing: -0.02em; }
+      h1 span { color: #3b82f6; display: block; }
+      .lead { color: #cbd5e1; font-size: 15.5px; margin: 0 0 22px; }
+      .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+      .btn-p, .btn-s { display: inline-flex; align-items: center; padding: 11px 17px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; }
+      .btn-p { background: #2563eb; color: #fff; }
+      .btn-s { background: #0f172a; color: #e2e8f0; border: 1px solid #1e293b; }
+      .btn-p:hover, .btn-s:hover { opacity: 0.92; }
+      h2 { font-size: 19px; margin: 30px 0 12px; color: #f1f5f9; }
+      .table-box { background: #0f172a; border: 1px solid #1e293b; border-radius: 13px; overflow: hidden; }
+      .row { padding: 14px 16px; border-bottom: 1px solid #1e293b; }
+      .row:last-child { border-bottom: none; }
+      .row strong { display: block; color: #f8fafc; font-size: 14.5px; margin-bottom: 3px; }
+      .row span { color: #94a3b8; font-size: 13.5px; }
+      pre { background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 15px; overflow-x: auto; font-size: 12.5px; color: #bae6fd; line-height: 1.5; }
+      .faq { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 15px 17px; margin-bottom: 10px; }
+      .faq h3 { margin: 0 0 6px; font-size: 15px; color: #f8fafc; }
+      .faq p { margin: 0; font-size: 13.5px; color: #94a3b8; }
+      .nav-bottom { margin-top: 32px; padding-top: 18px; border-top: 1px solid #1e293b; font-size: 13px; color: #94a3b8; display: flex; flex-wrap: wrap; gap: 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="badge">免注册 · 0字节上传 · 100%本地浏览器内存运行 · 适配德国2027年1月1日电子发票新规</div>
+      <h1>2027欧盟/德国电子发票跨境外贸指南： <span>免费本地生成与校验 XRechnung 3.0、ZUGFeRD 与 Peppol XML</span></h1>
+      <p class="lead">随着2027年1月1日德国B2B电子发票过渡期收紧及比利时Peppol、法国Factur-X全面落地，越来越多德国、比利时、荷兰与法国企业采购商要求中国及亚太供应商提供符合欧盟 EN 16931 标准的 XRechnung 3.0 (.xml)、ZUGFeRD 2.4 混合 PDF/A-3b 或 Peppol UBL 电子发票。使用 LevelPDF.com 无需注册账号、不上传任何商业发票数据，即可在本地浏览器内存中免费生成、转换与校验欧盟合规电子发票。</p>
+      <div class="ctas">
+        <a class="btn-p" href="https://levelpdf.com/en/free-einvoice-generator">免费在线生成欧盟 XRechnung / ZUGFeRD 电子发票 →</a>
+        <a class="btn-s" href="https://levelpdf.com/en/pdf-to-factur-x-zugferd">普通 PDF 发票一键转 ZUGFeRD PDF/A-3b / UBL XML →</a>
+        <a class="btn-s" href="https://levelpdf.com/en/csv-excel-to-xrechnung-facturx">Excel / CSV 批量转 XRechnung &amp; Peppol XML →</a>
+        <a class="btn-s" href="https://levelpdf.com/en/en16931-xml-validator">打开 EN 16931 XML / PDF/A-3b 本地校验器 →</a>
+      </div>
+
+      <h2>中国/非欧盟出口商开具欧盟 EN 16931 电子发票的 4 个关键合规要点</h2>
+      <div class="table-box">
+        <div class="row"><strong>1. 无欧盟VAT税号如何通过 BR-CO-26 校验？</strong><span>欧盟规则 BR-CO-26 要求卖方至少提供以下三项之一：欧盟VAT税号 (BT-31)、税务登记号 (BT-32) 或企业法定注册号 (BT-30)。中国出口企业只需在法定注册号 (BT-30 / CompanyID) 填入18位统一社会信用代码（或香港BR编号），国家代码填 CN / HK 即可合规通过！</span></div>
+        <div class="row"><strong>2. 跨境出口 0% 增值税类别代码怎么选？</strong><span>从欧盟境外向欧盟客户出口货物通常选择类别 &quot;G&quot;（出口免税 Export outside the EU，税率 0.00%，自动附带豁免代码 VATEX-EU-G）；跨境B2B服务若适用买方反向征税则按客户财务要求选 &quot;AE&quot;（Reverse Charge 0%）或 &quot;O&quot;。</span></div>
+        <div class="row"><strong>3. 必填买方参考号 / 采购订单号 (BT-10)</strong><span>德国 XRechnung (BR-DE-15) 与 Peppol (R003) 强制要求填写 BuyerReference (BT-10)。请填入德国/比利时买方提供的 PO 采购订单号或部门编号，否则对方系统会自动拒收。</span></div>
+        <div class="row"><strong>4. 邮件发送首选 ZUGFeRD 2.4 / Factur-X 混合 PDF/A-3b</strong><span>如果您通过电子邮件向欧洲客户发发票，建议导出 ZUGFeRD 2.4 混合 PDF/A-3b 格式：文件外观是标准 A4 可打印 PDF，内部同时嵌入了符合 ISO 19005-3 标准的 EN 16931 XML 数据，买方财务人工与ERP系统均可直接读取。</span></div>
+      </div>
+
+      <h2>中国出口商合规卖方节点示例 (OASIS UBL 2.1 · 通过统一社会信用代码满足 BR-CO-26)</h2>
+      <pre><code>&lt;cac:AccountingSupplierParty&gt;
+  &lt;cac:Party&gt;
+    &lt;cbc:EndpointID schemeID=&quot;EM&quot;&gt;export-billing@shenzhen-optics.example&lt;/cbc:EndpointID&gt;
+    &lt;cac:PostalAddress&gt;
+      &lt;cbc:StreetName&gt;Nanshan Science &amp;amp; Technology Park Rd 108&lt;/cbc:StreetName&gt;
+      &lt;cbc:CityName&gt;Shenzhen&lt;/cbc:CityName&gt;
+      &lt;cbc:PostalZone&gt;518057&lt;/cbc:PostalZone&gt;
+      &lt;cac:Country&gt;&lt;cbc:IdentificationCode&gt;CN&lt;/cbc:IdentificationCode&gt;&lt;/cac:Country&gt;
+    &lt;/cac:PostalAddress&gt;
+    &lt;cac:PartyLegalEntity&gt;
+      &lt;cbc:RegistrationName&gt;Shenzhen Precision Optics Co., Ltd.&lt;/cbc:RegistrationName&gt;
+      &lt;cbc:CompanyID&gt;91440300MA5F8X921Q&lt;/cbc:CompanyID&gt;
+    &lt;/cac:PartyLegalEntity&gt;
+    &lt;cac:Contact&gt;
+      &lt;cbc:Name&gt;Export Finance Desk&lt;/cbc:Name&gt;
+      &lt;cbc:Telephone&gt;+86 755 86001234&lt;/cbc:Telephone&gt;
+      &lt;cbc:ElectronicMail&gt;export-billing@shenzhen-optics.example&lt;/cbc:ElectronicMail&gt;
+    &lt;/cac:Contact&gt;
+  &lt;/cac:Party&gt;
+&lt;/cac:AccountingSupplierParty&gt;</code></pre>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq"><h3>发票里的客户名称、单价和银行账号会上传到服务器吗？</h3><p>绝对不会。LevelPDF 所有 PDF 解析、XML 生成与 EN 16931 校验全部在您本地电脑浏览器的内存 (WebAssembly/JS) 中完成，0 字节文件上传，保护外贸客户商业机密。</p></div>
+      <div class="faq"><h3>支持美元 (USD) 或欧元 (EUR) 结算吗？</h3><p>支持。EN 16931 标准允许在币种字段 (BT-5) 使用 EUR、USD、GBP、CHF、HKD 等标准 ISO 4217 货币代码；若买方要求 SEPA 转账二维码，建议使用 EUR 并填写收款 IBAN。</p></div>
+
+      <nav class="nav-bottom" aria-label="Related EN 16931 Guides">
+        <a href="https://francis-lhj1994.github.io/">← All 39 Tools &amp; 23 Test Vectors Hub</a>
+        <a href="https://francis-lhj1994.github.io/de-e-rechnung-2027-xrechnung-zugferd-testdateien.html">🇩🇪 DE 2027 Hub</a>
+        <a href="https://francis-lhj1994.github.io/nl-peppol-ubl-naar-pdf-voorbeeld-xml-2027.html">🇧🇪 NL/BE Peppol Hub</a>
+        <a href="https://francis-lhj1994.github.io/fr-factur-x-2027-peppol-vers-pdf-exemples-xml.html">🇫🇷 FR Factur-X Hub</a>
+        <a href="https://francis-lhj1994.github.io/eu-einvoice-xrechnung-peppol-guide-for-non-eu-exporters.html">🌍 Non-EU Exporter Guide</a>
+        <a href="https://francis-lhj1994.github.io/eu-xrechnung-peppol-for-exporters-zh.html">🇨🇳 跨境外贸中文指南</a>
+        <a href="https://github.com/francis-lhj1994/eu-einvoice-samples">📦 23 SHA-256 XML/PDF Corpus</a>
+      </nav>
+    </div>
+  </body>
+</html>
